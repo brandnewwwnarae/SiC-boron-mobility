@@ -163,8 +163,9 @@ tests/
 * Okamoto et al., IEEE Electron Device Lett. (2014)
 * Soler et al., Mater. Sci. Forum 897, 537 (2017)
 * Kimoto, Proc. Jpn. Acad. Ser. B 98 (2022)
+* Wang et al., AIP Adv. 14, 075304 (2024)
+* Wang et al., J. Alloys Compd. 1056, 186560 (2026)
+
 
 # Contributor
 Narae Jang (@brandnewwwnarae)
-* Wang et al., AIP Adv. 14, 075304 (2024)
-* Wang et al., J. Alloys Compd. 1056, 186560 (2026)
