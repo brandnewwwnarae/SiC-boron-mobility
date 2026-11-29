@@ -1,0 +1,10 @@
+row_id,source,device,b_source,process,b_variable,b_value,drive_in_temp_C,drive_in_time_min,dit_0p2eV_cm2eV,dit_0p6eV_cm2eV,ebd_MVcm,dVfb_300K_V,dVfb_450K_V,mu_fe_reported,note
+W24-01,Wang2024_AIPAdv,MOS capacitor,spin-on B2O3 glass (BDL),a-Si 10nm + B glass drive-in in N2,XPS B/(B+Si),0.16,900,60,140000000000.0,,,,,none,Dit figure-read from Fig2c (+-30%); text says 900C is ~75% below 1050C; B>=1e21 cm-3 per SIMS (paper: exact value uncertain)
+W24-02,Wang2024_AIPAdv,MOS capacitor,spin-on B2O3 glass (BDL),same,XPS B/(B+Si),0.096,950,60,160000000000.0,,,,,none,Dit figure-read from Fig2c; Fig1a labels this sample 1000C but text and Fig2 call it 950C (paper inconsistency)
+W24-03,Wang2024_AIPAdv,MOS capacitor,spin-on B2O3 glass (BDL),same,XPS B/(B+Si),0.052,1050,60,550000000000.0,,,,,none,Dit figure-read from Fig2c
+W24-04,Wang2024_AIPAdv,MOS capacitor,spin-on B2O3 glass (BDL),same,XPS B/(B+Si),0.02,1150,60,,,,,,none,B ratio from Fig1a plateau; Dit not given
+W24-C0,Wang2024_AIPAdv,MOS capacitor,none (control),same thermal history as BDL900,XPS B/(B+Si),0.0,900,60,,,,,,none,control Dit only in Fig2b curve; NO1150 reference ~3.5e11 figure-read (low confidence)
+W26-01,Wang2026_JAlloysCompd,MOS capacitor,B-doped PECVD Si film then wet oxidation 1100C 2h,sacrificial oxidation,B in Si film (cm-3),0.0,1100,120,677000000000.0,202000000000.0,9.5,4.6,8.2,none,Dit and Ebd from text; dVfb figure-read Fig5
+W26-02,Wang2026_JAlloysCompd,MOS capacitor,same,same,B in Si film (cm-3),1e+19,1100,120,356000000000.0,15200000000.0,9.7,0.6,2.2,none,label 0.1%
+W26-03,Wang2026_JAlloysCompd,MOS capacitor,same,same,B in Si film (cm-3),2e+19,1100,120,271000000000.0,10600000000.0,9.9,0.5,2.8,none,label 0.2%; mobile-ion effect appears at high T
+W26-04,Wang2026_JAlloysCompd,MOS capacitor,same,same,B in Si film (cm-3),3e+19,1100,120,242000000000.0,8700000000.0,10.2,0.7,1.7,none,label 0.3%; best at 300K but hysteresis grows most with T (peaks 2.7V at 400K)

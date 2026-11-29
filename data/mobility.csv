@@ -1,0 +1,48 @@
+row_id,source,figure,polytype,oxide,bn_treated,b_level,bn_source,bn_temp_C,bn_time_min,L_um,measure,vgs_V,mu_cm2Vs,err_est,use,note
+A01,Cabello2019_MSSP,Fig5,4H,NO,0,0.0,none,0.0,0.0,2,peak,,12.5,1.5,train_peak,"figure-read; BN condition and oxide thickness from thesis description, verify"
+A02,Cabello2019_MSSP,Fig5,4H,NO,0,0.0,none,0.0,0.0,4,peak,,15.5,1.5,train_peak,"figure-read; BN condition and oxide thickness from thesis description, verify"
+A03,Cabello2019_MSSP,Fig5,4H,NO,0,0.0,none,0.0,0.0,12,peak,,20.5,1.5,train_peak,"figure-read; BN condition and oxide thickness from thesis description, verify"
+A04,Cabello2019_MSSP,Fig5,4H,NO,0,0.0,none,0.0,0.0,24,peak,,22.0,1.5,train_peak,"figure-read; BN condition and oxide thickness from thesis description, verify"
+A05,Cabello2019_MSSP,Fig5,4H,NO,0,0.0,none,0.0,0.0,50,peak,,23.5,1.5,train_peak,"figure-read; BN condition and oxide thickness from thesis description, verify"
+A06,Cabello2019_MSSP,Fig5,4H,NO,1,2.0,BN,1150.0,30.0,2,peak,,30.0,1.5,train_peak,"figure-read; BN condition and oxide thickness from thesis description, verify"
+A07,Cabello2019_MSSP,Fig5,4H,NO,1,2.0,BN,1150.0,30.0,4,peak,,49.5,1.5,train_peak,"figure-read; BN condition and oxide thickness from thesis description, verify"
+A08,Cabello2019_MSSP,Fig5,4H,NO,1,2.0,BN,1150.0,30.0,12,peak,,71.5,1.5,train_peak,"figure-read; BN condition and oxide thickness from thesis description, verify"
+A09,Cabello2019_MSSP,Fig5,4H,NO,1,2.0,BN,1150.0,30.0,24,peak,,88.0,1.5,train_peak,"figure-read; BN condition and oxide thickness from thesis description, verify"
+A10,Cabello2019_MSSP,Fig5,4H,NO,1,2.0,BN,1150.0,30.0,50,peak,,112.0,1.5,train_peak,"figure-read; BN condition and oxide thickness from thesis description, verify"
+C17c1,Cabello2017_APL,Fig4a,4H,N2O-RTO,0,0.0,none,,,24,at_vgs,8.0,2.1,1.0,curve,control; mobility still rising at 30 V
+C17c2,Cabello2017_APL,Fig4a,4H,N2O-RTO,0,0.0,none,,,24,at_vgs,10.0,2.7,1.0,curve,control; mobility still rising at 30 V
+C17c3,Cabello2017_APL,Fig4a,4H,N2O-RTO,0,0.0,none,,,24,at_vgs,15.0,4.2,1.0,curve,control; mobility still rising at 30 V
+C17c4,Cabello2017_APL,Fig4a,4H,N2O-RTO,0,0.0,none,,,24,at_vgs,20.0,6.0,1.0,curve,control; mobility still rising at 30 V
+C17c5,Cabello2017_APL,Fig4a,4H,N2O-RTO,0,0.0,none,,,24,at_vgs,25.0,8.4,1.0,curve,control; mobility still rising at 30 V
+C17c6,Cabello2017_APL,Fig4a,4H,N2O-RTO,0,0.0,none,,,24,at_vgs,30.0,10.1,1.0,curve,control; mobility still rising at 30 V
+C17b1,Cabello2017_APL,Fig4a,4H,N2O-RTO+TEOS,1,2.0,BN,1150.0,30.0,24,at_vgs,6.0,161.1,3.0,curve,"text: peak 160 at 7.5 V, 120 at 30 V; BN condition from thesis description"
+C17b2,Cabello2017_APL,Fig4a,4H,N2O-RTO+TEOS,1,2.0,BN,1150.0,30.0,24,at_vgs,8.0,162.0,3.0,curve,"text: peak 160 at 7.5 V, 120 at 30 V; BN condition from thesis description"
+C17b3,Cabello2017_APL,Fig4a,4H,N2O-RTO+TEOS,1,2.0,BN,1150.0,30.0,24,at_vgs,10.0,156.3,3.0,curve,"text: peak 160 at 7.5 V, 120 at 30 V; BN condition from thesis description"
+C17b4,Cabello2017_APL,Fig4a,4H,N2O-RTO+TEOS,1,2.0,BN,1150.0,30.0,24,at_vgs,15.0,145.3,3.0,curve,"text: peak 160 at 7.5 V, 120 at 30 V; BN condition from thesis description"
+C17b5,Cabello2017_APL,Fig4a,4H,N2O-RTO+TEOS,1,2.0,BN,1150.0,30.0,24,at_vgs,20.0,135.1,3.0,curve,"text: peak 160 at 7.5 V, 120 at 30 V; BN condition from thesis description"
+C17b6,Cabello2017_APL,Fig4a,4H,N2O-RTO+TEOS,1,2.0,BN,1150.0,30.0,24,at_vgs,25.0,123.5,3.0,curve,"text: peak 160 at 7.5 V, 120 at 30 V; BN condition from thesis description"
+C17b7,Cabello2017_APL,Fig4a,4H,N2O-RTO+TEOS,1,2.0,BN,1150.0,30.0,24,at_vgs,30.0,117.2,3.0,curve,"text: peak 160 at 7.5 V, 120 at 30 V; BN condition from thesis description"
+O14c1,Okamoto2014_EDL(via Cabello2017 Fig4a),Fig4a blue,4H,dry,1,,BN,950.0,10.0,100,at_vgs,4.0,100.2,3.0,curve,peak 102 in Okamoto text; W/L differs
+O14c2,Okamoto2014_EDL(via Cabello2017 Fig4a),Fig4a blue,4H,dry,1,,BN,950.0,10.0,100,at_vgs,6.0,99.0,3.0,curve,peak 102 in Okamoto text; W/L differs
+O14c3,Okamoto2014_EDL(via Cabello2017 Fig4a),Fig4a blue,4H,dry,1,,BN,950.0,10.0,100,at_vgs,8.0,95.2,3.0,curve,peak 102 in Okamoto text; W/L differs
+O14c4,Okamoto2014_EDL(via Cabello2017 Fig4a),Fig4a blue,4H,dry,1,,BN,950.0,10.0,100,at_vgs,10.0,91.0,3.0,curve,peak 102 in Okamoto text; W/L differs
+O14c5,Okamoto2014_EDL(via Cabello2017 Fig4a),Fig4a blue,4H,dry,1,,BN,950.0,10.0,100,at_vgs,15.0,82.3,3.0,curve,peak 102 in Okamoto text; W/L differs
+O14c6,Okamoto2014_EDL(via Cabello2017 Fig4a),Fig4a blue,4H,dry,1,,BN,950.0,10.0,100,at_vgs,20.0,73.4,3.0,curve,peak 102 in Okamoto text; W/L differs
+S17h1,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,2.0,BN,,,12,at_vgs,12.5,23.3,2.0,curve,higher boron concentration (not quantified); lateral N-MOSFET
+S17h2,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,2.0,BN,,,12,at_vgs,15.0,39.4,2.0,curve,higher boron concentration (not quantified); lateral N-MOSFET
+S17h3,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,2.0,BN,,,12,at_vgs,17.5,50.4,2.0,curve,higher boron concentration (not quantified); lateral N-MOSFET
+S17h4,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,2.0,BN,,,12,at_vgs,20.0,56.9,2.0,curve,higher boron concentration (not quantified); lateral N-MOSFET
+S17h5,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,2.0,BN,,,12,at_vgs,25.0,60.9,2.0,curve,higher boron concentration (not quantified); lateral N-MOSFET
+S17h6,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,2.0,BN,,,12,at_vgs,30.0,57.2,2.0,curve,higher boron concentration (not quantified); lateral N-MOSFET
+S17h7,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,2.0,BN,,,12,at_vgs,35.0,51.6,2.0,curve,higher boron concentration (not quantified); lateral N-MOSFET
+S17l1,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,1.0,BN,,,12,at_vgs,15.0,4.3,2.0,curve,lower boron concentration (not quantified)
+S17l2,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,1.0,BN,,,12,at_vgs,17.5,11.9,2.0,curve,lower boron concentration (not quantified)
+S17l3,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,1.0,BN,,,12,at_vgs,20.0,20.8,2.0,curve,lower boron concentration (not quantified)
+S17l4,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,1.0,BN,,,12,at_vgs,25.0,34.0,2.0,curve,lower boron concentration (not quantified)
+S17l5,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,1.0,BN,,,12,at_vgs,30.0,40.8,2.0,curve,lower boron concentration (not quantified)
+S17l6,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,1.0,BN,,,12,at_vgs,35.0,41.5,2.0,curve,lower boron concentration (not quantified)
+S17hp,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,2.0,BN,,,12,peak,25.0,61.0,2.0,curve,peak of higher-B curve
+S17lp,Soler2017_MSF897,Fig3,4H,N2O+TEOS,1,1.0,BN,,,12,peak,36.0,43.5,2.0,curve,peak of lower-B curve (near 36 V)
+X01,Cabello2017_APL,Fig4a,4H,N2O-RTO,0,0.0,none,0.0,0.0,24,peak,,11.0,1.5,test_external,curve still rising at VGS=30V
+X02,Cabello2017_APL,Fig4a,4H,N2O-RTO+TEOS,1,2.0,BN,1150.0,30.0,24,peak,,160.0,3.0,test_external,text states up to 160 at VGS=7V
+X03,Okamoto2014_EDL,Fig3b/4a,4H,dry,1,,BN,950.0,10.0,100,peak,,102.0,3.0,test_external,peak stated in paper text; no MOSFET control reported
