@@ -1,179 +1,168 @@
-<h1 align="center"> Predicting the Effect of Boron Incorporation in SiC MOSFETs </h1>
+<h1 align="center"> Boron Incorporation in SiC MOSFET Gate Oxide </h1>
 
 <p align="center">
-붕소 도입 SiO₂/Al₂O₃ 게이트 절연막의 채널 이동도 향상과 1,200V 소자의 온저항 · 도통손실 감소 예측
+Estimating how much boron incorporation lowers channel resistance, on-resistance and conduction loss in a 1,200V 4H-SiC MOSFET.
 </p>
 
 <p align="center">
-  <img alt="result" title="result" src="results/result.png" width="900">
+  <img alt="result" title="result" src="asset/result.png" width="900">
 </p>
 
 <br>
 
 # 🔬 Architectural Flow
-sic-boron-gpr consists of four layers:
-
-1. **Literature Data Extraction** (논문 그래프에서 이동도 값 읽기)
-2. **GPR** (채널 길이, 붕소 처리 여부 → 피크 이동도)
-3. **Gate-bias Correction** (피크 이동도 → 게이트 20V 이동도)
-4. **Physics Model** (이동도 → 채널저항 → 온저항 → 도통손실)
-
-The system enables an end-to-end pipeline:
 
 ```
-Papers (Cabello 2019 / Cabello 2017 / Okamoto 2014 / Soler 2017)
+Papers (Cabello 2019 / 2017, Okamoto 2014, Soler 2017)
 ↓
-Mobility values read from figures (data/mobility.csv)
+Mobility values read from figures
 ↓
-GPR training (input: channel length, boron treated / output: peak mobility)
+GPR (channel length, boron treated → peak mobility)
 ↓
-Mobility ratio at L = 0.5 µm (4000 joint samples)
+Mobility ratio at L = 0.5 µm
 ↓
-Gate-bias correction (peak → 20 V)
+Gate bias correction (peak → 20 V)
 ↓
 Physics model (R_ch ∝ 1/μ)
 ↓
-Channel resistance / on-resistance / conduction loss reduction (95% interval)
+Reduction in R_ch, R_on, conduction loss (95% interval)
 ```
 
-# 🎯 Why
-* DB하이텍 1,200V SiC MOSFET에 붕소를 넣은 연구는 없음. 있는 건 1.7kV / 3.3kV / 4.5kV 소자와 이동도 논문뿐
-* 전압 등급이 다르면 드리프트 저항 비중이 달라서 다른 등급 결과를 그대로 못 씀
-* 그래서 이동도 → 채널저항 → 온저항 순서로 1,200V 조건에 맞게 환산함
+No boron study exists for 1,200V devices, only 1.7 / 3.3 / 4.5 kV devices and single-MOSFET mobility papers.
+So the mobility gain is predicted from literature data and converted to 1,200V resistance with a device model.
 
-# 🧱 Proposed Structure
+# 🧱 Structures
 
-| 구조 | 적층 | 비교 목적 |
+| | Stack | Purpose |
 |:---:|---|---|
-| A | 게이트 / SiO₂ / 4H-SiC | 기준 |
-| B | 게이트 / 붕소 도입 SiO₂ / 4H-SiC | 붕소 효과 |
-| C | 게이트 / Al₂O₃ / SiO₂ / 4H-SiC | Al₂O₃ 효과 (붕소 없음) |
-| D | 게이트 / Al₂O₃ / 붕소 도입 SiO₂ / 4H-SiC | 제안 구조 |
+| A | Gate / SiO₂ / 4H-SiC | Reference |
+| B | Gate / B-doped SiO₂ / 4H-SiC | Boron effect |
+| C | Gate / Al₂O₃ / SiO₂ / 4H-SiC | Al₂O₃ effect |
+| D | Gate / Al₂O₃ / B-doped SiO₂ / 4H-SiC | Proposed |
 
-* 이 코드가 예측하는 건 **A → B (붕소 유무)**. 근거 논문이 전부 이 비교라서 그렇고, Al₂O₃ 효과(C, D)는 모델에 없음
+The model covers A → B only. Al₂O₃ is not modeled.
 
-# 📄 Raw Literature
-논문 PDF의 그림에서 값을 직접 읽어 CSV로 정리함. 합성 데이터 없음. 읽기 오차 약 ±5%
+# 📄 Dataset
 
-| 논문 | 용도 | 읽은 데이터 |
+Values were read by hand from figures in the papers. No synthetic data. Reading error is about ±5%.
+
+| Paper | Use | Data |
 |---|---|---|
-| Cabello 2019 | 학습 | 채널 길이별 피크 이동도, 붕소 유무 각 5점 (그림 5) |
-| Cabello 2017 | 20V 보정, 외부 검증 | 게이트 전압별 이동도 곡선 (그림 4a) |
-| Okamoto 2014 | 20V 보정, 외부 검증 | 이동도 곡선, 피크 102 (본문) |
-| Soler 2017 | 20V 보정, 소자 점검 | 이동도 곡선 (그림 3), 소자 전류 (그림 4) |
+| Cabello 2019 | Training | Peak mobility vs channel length (Fig. 5) |
+| Cabello 2017 | Correction, test | Mobility vs gate voltage (Fig. 4a) |
+| Okamoto 2014 | Correction, test | Mobility curve, peak 102 |
+| Soler 2017 | Correction, device check | Mobility curve (Fig. 3), drain current (Fig. 4) |
 
-# 🗂 Dataset
-`data/mobility.csv` 의 `use` 열
+`data/mobility.csv`
 
-| use | 개수 | 쓰임 |
+| use | rows | |
 |---|:---:|---|
-| `train_peak` | 10 | GPR 학습 |
-| `curve` | 34 | 20V 보정 |
-| `test_external` | 3 | 다른 논문과 비교 |
-
-학습 데이터 구조 (일부)
-
-| row_id | L_um | bn_treated | mu_cm2Vs | err_est |
-|---|:---:|:---:|:---:|:---:|
-| A01 | 2 | 0 | 12.5 | 1.5 |
-| A05 | 50 | 0 | 23.5 | 1.5 |
-| A06 | 2 | 1 | 30.0 | 1.5 |
-| A10 | 50 | 1 | 112.0 | 1.5 |
-
-# 🤖 GPR
-* scikit-learn `GaussianProcessRegressor`
-* 입력: log10(채널 길이 L), 붕소 처리 여부 (StandardScaler) / 출력: ln(피크 이동도)
-* 커널: RBF + DotProduct + WhiteKernel, 초기값 30번 바꿔가며 최적화
-* 채널 길이 0.5 µm에서 처리 / 미처리 이동도를 같이 4000번 뽑아 비율 계산 (따로 뽑으면 공통 오차가 안 상쇄됨)
-
-# ⚙️ Physics Model
+| `train_peak` | 10 | GPR training |
+| `curve` | 34 | gate bias correction |
+| `test_external` | 3 | comparison with other papers |
 
 ```
-μ_new = 20 × 이동도 비율
-채널저항 감소율 = (1 − 20 / μ_new) × 100
-온저항 감소율   = 0.58 × (1 − 20 / μ_new) × 100
-도통손실 감소율 = 온저항 감소율   (같은 전류에서 P = I²R)
+row_id  L_um  bn_treated  mu_cm2Vs  err_est
+A01     2     0           12.5      1.5
+A05     50    0           23.5      1.5
+A06     2     1           30.0      1.5
+A10     50    1           112.0     1.5
 ```
 
-* 20 cm²/V·s, 채널저항 비중 58%, 채널 길이 0.5 µm는 Kimoto 2022의 1.2kV SiC MOSFET 기준값. DB하이텍 실제 값이 아님
-* 피크 이동도는 낮은 게이트 전압 값이라, 논문 곡선의 μ(20V) / μ(피크)로 보정해서 비율에 곱함
+# 🤖 Model
+
+* GaussianProcessRegressor (scikit-learn), kernel RBF + DotProduct + WhiteKernel
+* Input: log10(L), boron treated (0/1) / Output: ln(peak mobility)
+* Treated and untreated mobility at L = 0.5 µm are sampled jointly (4000 draws) and divided
+
+```
+mu_new = 20 × ratio
+R_ch reduction = (1 − 20 / mu_new) × 100
+R_on reduction = 0.58 × (1 − 20 / mu_new) × 100
+Conduction loss reduction = R_on reduction   (P = I²R)
+```
+
+Reference values (mobility 20, channel share 58%, L = 0.5 µm) are from Kimoto 2022, not DB HiTek data.
+Peak mobility is taken at low gate bias, so the ratio is multiplied by μ(20 V) / μ(peak) read from the papers' curves.
 
 # 📊 Result
-L = 0.5 µm, 상온
 
-| 항목 | 2.5% | 중앙값 | 97.5% |
+L = 0.5 µm, room temperature
+
+| | 2.5% | Median | 97.5% |
 |---|:---:|:---:|:---:|
-| 이동도 비율 (처리 / 미처리) | 0.81배 | 2.02배 | 4.66배 |
-| 붕소 후 이동도 (cm²/V·s) | 약 16 | 약 40 | 약 93 |
-| 온저항 · 도통손실 감소율 | 약 −14% | 약 29% | 약 46% |
+| Mobility ratio | 0.81 | 2.02 | 4.66 |
+| Mobility after boron (cm²/V·s) | 16 | 40 | 93 |
+| R_on / conduction loss reduction | −14% | 29% | 46% |
 
-* 감소율이 0보다 클 확률 93%
-* 2.5% / 97.5%는 예측 분포에서 뽑은 4000개 값의 하위·상위 2.5% 지점. 모델 불확실성만 들어 있고 논문 측정 오차나 기준값 오차는 안 들어 있음
+P(reduction > 0) = 93%. The interval is model uncertainty only.
 
 # ✅ Validation
 
-| 방법 | 결과 |
+| Check | Result |
 |---|---|
-| 채널 길이 하나씩 빼고 맞추는 LOO-CV | 오차 약 9.5%, 95% 구간 포함률 80% |
-| 학습에 안 쓴 다른 논문과 비교 | 오차 −45% ~ +100% |
-| Soler 2017 소자 데이터 (VGS = 20V, VDS = 1V) | 온도가 오를수록, 고전압 소자일수록 붕소 효과 감소 |
+| Leave-one-channel-length-out CV | MAPE 9.5%, 95% coverage 80% |
+| Other papers (not in training) | error −45% to +100% |
+| Soler 2017 devices, VGS 20 V | boron benefit drops with temperature and voltage class |
 
-붕소의 온저항 감소율 (Soler 2017)
+R_on reduction by boron, Soler 2017
 
-| 소자 | 25°C | 150°C | 300°C |
+| | 25°C | 150°C | 300°C |
 |---|:---:|:---:|:---:|
-| 1.7kV | 80% | 60% | 32% |
-| 4.5kV | 83% | 20% | 0% |
+| 1.7 kV | 80% | 60% | 32% |
+| 4.5 kV | 83% | 20% | 0% |
 
-* 소자 데이터는 방향만 확인한 것. 이 소자들은 붕소 없을 때 이동도가 기준(20)보다 훨씬 낮아서 숫자를 1.2kV에 그대로 쓰면 안 됨
-
-실험으로 확인할 것
-* B / A 이동도 비율이 예측 구간(0.81~4.66배)에 들어오는지
-* D vs C 비교로 Al₂O₃가 있어도 붕소 효과가 유지되는지
+The device data only checks the trend. These devices have much lower mobility than the reference, so the numbers do not transfer to 1,200V.
 
 # ⚠️ Limitations
-1. 학습 데이터가 논문 1편(Cabello 2019), 10점뿐이고 산화막도 NO 하나
-2. 다른 논문과 비교하면 오차가 큼. 대조군 실제 11 / 예측 22, N2O+B 실제 160 / 예측 88, Okamoto 실제 102 / 예측 132
-3. 채널 길이 0.5 µm는 학습 범위(2~50 µm) 밖 외삽이라 구간이 넓음
-4. 20, 58%는 Kimoto 기준값이고 어떤 게이트 전압·온도 조건인지는 아직 확인 못 함. DB하이텍 공개 값은 Rsp ≤ 2.5 mΩ·cm², Vth ≥ 3V (18V) 정도뿐
-5. 상온만 봄. 온도 효과는 Soler 소자 데이터로 방향만 확인
-6. 붕소에 의한 Vth 변화는 안 넣음 (Vth 같다고 가정). Al₂O₃ 효과도 모델에 없음
-7. 근거 논문은 BN 확산으로 붕소를 넣은 소자이고, 제안 공정(B 도핑 Si를 산화)은 붕소를 넣는 방법이 다름. 계면에 붕소가 있을 때의 효과가 같다고 가정함
-8. 붕소 농도와 BN 확산 온도·시간은 논문마다 조건이 달라서 입력으로 못 넣음. 그래서 최적 조건을 찾는 Grid Search는 하지 않음 (조건이 처리 / 미처리 두 가지뿐)
-9. 그래프에서 눈으로 읽은 값. Cabello 2019 학습 행의 BN 조건(1150°C / 30분)과 산화막 두께는 본문 대조 필요
-10. 데이터가 10점뿐이라 커널 하이퍼파라미터가 경계에 붙는 경고가 나옴. 코드에서 숨겨 둠
+
+* Training data is one paper, 10 points
+* Other papers: control 11 vs 22 predicted, N₂O+B 160 vs 88, Okamoto 102 vs 132
+* L = 0.5 µm is outside the training range (2 to 50 µm), so the interval is wide
+* Mobility 20 and channel share 58% are literature values, gate bias and temperature basis not checked
+* Room temperature only
+* Vth shift from boron and the Al₂O₃ effect are not modeled
+* Source papers add boron by BN diffusion, the proposed process oxidizes B-doped Si
+* Boron dose and BN temperature / time could not be used as inputs, so no Grid Search
+* Cabello 2019 process conditions (BN 1150°C, 30 min) need to be checked against the paper
 
 # 🚀 Run
 
 ```bash
 pip install -r requirements.txt
-python -m sicboron            # 결과는 results/ 에 저장
-python -m sicboron --out out  # 저장 폴더 지정
-pytest                        # 물리식 / 데이터 확인
+python -m sicboron
+pytest
 ```
+
+Outputs go to `results/`.
 
 # 📁 Structure
 
 ```
 sicboron/
-  model.py          GPR 학습, 예측, LOO-CV, 외부 논문 테스트, 결합 샘플링
-  correction.py     피크 → 게이트 20V 이동도 보정
-  physics.py        채널저항 / 온저항 / 도통손실 식
-  device_check.py   Soler 2017 소자 데이터 점검
-  plots.py          결과 그림
-  pipeline.py       전체 실행
+  model.py          GPR, CV, external test, joint sampling
+  correction.py     peak → 20 V correction
+  physics.py        R_ch, R_on, conduction loss
+  device_check.py   Soler 2017 check
+  plots.py          figure
+  pipeline.py       run all
 data/
-  mobility.csv            논문에서 읽은 이동도
-  soler2017_fig4.csv      Soler 2017 Fig. 4 전류값 24개
-  interface_capacitor.csv MOS 커패시터 계면 준위(Dit) 데이터 (코드에서는 안 쓰고 참고용)
+  mobility.csv
+  soler2017_fig4.csv
+  interface_capacitor.csv   Dit data, not used in code
+asset/
+  result.png
 results/
-  result.csv, device_check.csv, result.png
 tests/
 ```
 
 # 📚 References
-* Cabello et al. 2019, Mater. Sci. Semicond. Process. (학습 데이터)
-* Cabello et al. 2017, Appl. Phys. Lett. / Okamoto et al. 2014, IEEE Electron Device Lett. (외부 테스트, 20V 보정)
-* Soler et al. 2017, Mater. Sci. Forum 897, 537 (20V 보정, 소자 점검)
-* Kimoto 2022 (기준값: 이동도 20, 채널저항 비중 58%)
-* 배경: Wang 2024 (AIP Adv. 14, 075304), Wang 2026 (J. Alloys Compd. 1056, 186560), DB하이텍 TCAD 논문, Losee 2016, Masin
+
+* Cabello et al., Mater. Sci. Semicond. Process. (2019)
+* Cabello et al., Appl. Phys. Lett. (2017)
+* Okamoto et al., IEEE Electron Device Lett. (2014)
+* Soler et al., Mater. Sci. Forum 897, 537 (2017)
+* Kimoto, Proc. Jpn. Acad. Ser. B 98 (2022)
+* Wang et al., AIP Adv. 14, 075304 (2024)
+* Wang et al., J. Alloys Compd. 1056, 186560 (2026)
+
